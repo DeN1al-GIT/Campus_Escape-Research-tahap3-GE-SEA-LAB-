@@ -1,0 +1,26 @@
+Timestamp,AIMode,Outcome,EscapePoint,SessionDuration_s,FirstDetectionTime_s,TotalStuckTime_s,TotalStuckCount,AvgCpuFrameMs
+2026-12-30 18:59:38,Hybrid_Demo,Win,Gate V,66.78,50.47,33.40,4,1.627
+2026-12-30 19:09:39,Hybrid_Demo,Caught,None,59.97,59.97,0.00,0,1.630
+2026-12-30 19:20:26,Hybrid_Demo,Win,Gate V,58.19,58.19,3.78,2,1.612
+2026-12-31 00:41:17,Hybrid_Demo,Win,Gate V,124.40,32.14,15.32,5,2.050
+2026-12-31 12:01:38,Hybrid_Demo,Caught,None,10.39,10.39,0.00,0,1.630
+2026-12-31 18:02:25,Hybrid_Demo,Caught,None,8.63,8.63,0.00,0,1.960
+2026-12-31 18:02:36,Hybrid_Demo,Caught,None,10.34,10.34,0.00,0,1.578
+2026-12-31 18:44:12,Hybrid_Demo,Win,Celah,92.90,92.90,0.00,0,1.974
+2026-12-31 19:10:26,Hybrid_Demo,Win,Celah,84.04,-1.00,0.00,0,2.706
+2027-01-01 00:54:40,Hybrid_Demo,Caught,None,13.05,-1.00,0.00,0,2.330
+2027-01-01 00:56:04,Hybrid_Demo,Caught,None,83.65,72.18,0.00,0,1.974
+2027-01-01 00:58:36,Hybrid_Demo,Win,Celah,73.65,-1.00,0.00,0,1.963
+2027-01-01 01:01:58,Hybrid_Demo,Caught,None,19.58,19.58,0.56,3,2.100
+2027-01-01 01:05:31,All_BT_AStar,Win,Celah,95.16,27.90,0.00,0,2.041
+2027-01-01 01:19:37,Hybrid_Demo,Caught,None,10.72,10.72,0.00,0,2.134
+2027-01-01 01:19:48,Hybrid_Demo,Caught,None,10.31,10.31,0.00,0,1.969
+2027-01-01 01:20:00,Hybrid_Demo,Caught,None,11.36,11.36,0.00,0,1.968
+2027-01-01 01:20:33,Hybrid_Demo,Caught,None,31.67,31.67,0.00,0,6.456
+2027-01-01 01:20:44,Hybrid_Demo,Caught,None,9.48,-1.00,0.00,0,2.019
+2027-01-01 01:20:54,Hybrid_Demo,Caught,None,8.74,8.74,0.00,0,1.970
+2027-01-01 01:23:30,Hybrid_Demo,Caught,None,14.20,14.20,0.00,0,2.028
+2027-01-01 02:43:10,Hybrid_Demo,Caught,None,52.99,52.99,0.00,0,2.221
+2027-01-01 02:43:24,Hybrid_Demo,Caught,None,13.52,13.52,0.00,0,1.985
+2027-01-01 02:43:44,Hybrid_Demo,Caught,None,19.15,19.15,0.00,0,1.951
+2027-01-01 02:44:32,Hybrid_Demo,Caught,None,20.26,20.26,0.00,0,2.259
