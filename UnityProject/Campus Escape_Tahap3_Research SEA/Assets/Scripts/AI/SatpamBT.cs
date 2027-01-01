@@ -182,6 +182,9 @@ public class SatpamBT : MonoBehaviour
 
     private NodeStatus ActionChase()
     {
+        if (currentBehavior != "Chase" && GameManager.Instance != null)
+            GameManager.Instance.RegisterOutdoorDetection();
+
         if (firstDetectionTime < 0f)
             firstDetectionTime = Time.timeSinceLevelLoad;
 
@@ -240,7 +243,6 @@ public class SatpamBT : MonoBehaviour
 
     private NodeStatus ActionPatrol()
     {
-        // Player berhasil kabur dari kejaran -> baru aktifkan High Alert
         if (HasChasedPlayer)
         {
             HasChasedPlayer = false;

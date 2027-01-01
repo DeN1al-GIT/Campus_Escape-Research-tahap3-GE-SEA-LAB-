@@ -32,7 +32,6 @@ public class ResearchLogger : MonoBehaviour
         frameCount++;
     }
 
-    // Dipanggil sebelum pindah scene & saat sesi berakhir agar metrik semua lantai terakumulasi
     public void SnapshotCurrentSceneMetrics()
     {
         SatpamFSM[] fsms = FindObjectsByType<SatpamFSM>(FindObjectsSortMode.None);
@@ -56,7 +55,13 @@ public class ResearchLogger : MonoBehaviour
         }
     }
 
-    public void LogSessionEnd(AIMode mode, string outcome, string escapePoint)
+    public void LogSessionEnd(
+        AIMode mode,
+        string outcome,
+        string escapePoint,
+        string endingType = "None",
+        bool sideQuestCompleted = false,
+        int outdoorDetections = 0)
     {
         if (!sessionActive) return;
         SnapshotCurrentSceneMetrics();
@@ -74,7 +79,7 @@ public class ResearchLogger : MonoBehaviour
         {
             if (writeHeader)
             {
-                sw.WriteLine("Timestamp,AIMode,Outcome,EscapePoint,SessionDuration_s,FirstDetectionTime_s,TotalStuckTime_s,TotalStuckCount,AvgCpuFrameMs");
+                sw.WriteLine("Timestamp,AIMode,Outcome,EndingType,SideQuestCompleted,OutdoorDetections,EscapePoint,SessionDuration_s,FirstDetectionTime_s,TotalStuckTime_s,TotalStuckCount,AvgCpuFrameMs");
             }
 
             var inv = CultureInfo.InvariantCulture;
@@ -82,6 +87,9 @@ public class ResearchLogger : MonoBehaviour
                 DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
                 mode.ToString(),
                 outcome,
+                endingType,
+                sideQuestCompleted ? "1" : "0",
+                outdoorDetections.ToString(inv),
                 escapePoint,
                 duration.ToString("F2", inv),
                 firstDetectionTime.ToString("F2", inv),
@@ -92,13 +100,12 @@ public class ResearchLogger : MonoBehaviour
             sw.WriteLine(line);
         }
 
-        Debug.Log($"[CSV LOGGED] {mode} | {outcome} | Stuck: {accumulatedStuckCount} ({accumulatedStuckTime:F2}s) | AvgCPU: {avgFrameMs:F2}ms -> {csvPath}");
+        Debug.Log($"[CSV LOGGED] {mode} | {outcome} ({endingType}) | SideQuest: {sideQuestCompleted} | Stuck: {accumulatedStuckCount} ({accumulatedStuckTime:F2}s) | AvgCPU: {avgFrameMs:F2}ms -> {csvPath}");
     }
 
     private string GetCsvPath()
     {
 #if UNITY_EDITOR
-        // Otomatis simpan ke folder Data/ di root repo GitHub
         DirectoryInfo projectDir = Directory.GetParent(Application.dataPath);
         DirectoryInfo unityProjParent = projectDir?.Parent;
         DirectoryInfo repoRoot = unityProjParent?.Parent;

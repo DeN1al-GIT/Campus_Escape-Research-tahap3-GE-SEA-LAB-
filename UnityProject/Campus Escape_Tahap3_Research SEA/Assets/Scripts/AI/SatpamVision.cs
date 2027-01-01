@@ -13,6 +13,9 @@ public class SatpamVision : MonoBehaviour
     public float startleDuration = 0.35f;
     public float proximityCooldown = 2.5f;
 
+    [Header("MGS Alert Mark (!)")]
+    public float alertMarkDuration = 2.0f;
+
     public bool CanSeePlayer { get; private set; }
     public Vector2 LastKnownPlayerPos { get; private set; }
     public bool HasLastKnownPos { get; set; }
@@ -27,6 +30,7 @@ public class SatpamVision : MonoBehaviour
     private PlayerController playerController;
     private float startleTimer = 0f;
     private float proximityCooldownTimer = 0f;
+    private float alertMarkTimer = 0f;
 
     private void Awake()
     {
@@ -38,6 +42,7 @@ public class SatpamVision : MonoBehaviour
     {
         if (startleTimer > 0f) startleTimer -= Time.deltaTime;
         if (proximityCooldownTimer > 0f) proximityCooldownTimer -= Time.deltaTime;
+        if (alertMarkTimer > 0f) alertMarkTimer -= Time.deltaTime;
 
         if (PlayerTransform == null)
         {
@@ -71,9 +76,17 @@ public class SatpamVision : MonoBehaviour
         HasLastKnownPos = true;
         startleTimer = startleDuration;
         proximityCooldownTimer = proximityCooldown;
+        alertMarkTimer = alertMarkDuration * 0.6f;
 
         Vector2 dir = suspiciousPos - (Vector2)transform.position;
         StartleLookDir = dir.sqrMagnitude > 0.001f ? dir.normalized : facingDirection;
+    }
+
+    public void ReceiveCCTVAlert(Vector2 spottedPos)
+    {
+        LastKnownPlayerPos = spottedPos;
+        HasLastKnownPos = true;
+        alertMarkTimer = alertMarkDuration;
     }
 
     private bool CheckLineOfSight()
@@ -125,6 +138,30 @@ public class SatpamVision : MonoBehaviour
         }
 
         return false;
+    }
+
+    private void OnGUI()
+    {
+        if (alertMarkTimer <= 0f || Time.timeScale <= 0f || Camera.main == null) return;
+
+        Vector3 worldPos = transform.position + new Vector3(0f, 0.95f, 0f);
+        Vector3 screenPos = Camera.main.WorldToScreenPoint(worldPos);
+        if (screenPos.z < 0f) return;
+
+        float scale = Mathf.Clamp(Screen.height / 1080f, 0.85f, 2.5f);
+        GUIStyle markStyle = new GUIStyle(GUI.skin.label)
+        {
+            fontSize = Mathf.RoundToInt(42f * scale),
+            fontStyle = FontStyle.Bold,
+            alignment = TextAnchor.MiddleCenter
+        };
+        markStyle.normal.textColor = new Color(1f, 0.15f, 0.15f);
+
+        float size = 60f * scale;
+        float guiX = screenPos.x - size * 0.5f;
+        float guiY = (Screen.height - screenPos.y) - size * 0.5f;
+
+        GUI.Label(new Rect(guiX, guiY, size, size), "!", markStyle);
     }
 
     private void OnDrawGizmosSelected()

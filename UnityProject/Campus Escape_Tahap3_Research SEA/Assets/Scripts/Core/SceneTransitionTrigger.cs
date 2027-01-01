@@ -31,8 +31,11 @@ public class SceneTransitionTrigger : MonoBehaviour
 #if ENABLE_INPUT_SYSTEM
         if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
             interactPressed = true;
+
+        if (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame)
+            interactPressed = true;
 #else
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.JoystickButton0))
             interactPressed = true;
 #endif
 
@@ -76,13 +79,13 @@ public class SceneTransitionTrigger : MonoBehaviour
         switch (targetSceneName)
         {
             case "TULT_LT1":
-                return "Tekan [E] untuk ke TULT Lantai 1";
+                return "Tekan [E / A] untuk ke TULT Lantai 1";
             case "TULT_LT14":
-                return "Tekan [E] untuk naik ke TULT Lantai 14";
+                return "Tekan [E / A] untuk naik ke TULT Lantai 14";
             case "Outdoor_TULT":
-                return "Tekan [E] untuk keluar ke Outdoor TULT";
+                return "Tekan [E / A] untuk keluar ke Outdoor TULT";
             default:
-                return $"Tekan [E] untuk ke {targetSceneName}";
+                return $"Tekan [E / A] untuk ke {targetSceneName}";
         }
     }
 
@@ -105,7 +108,7 @@ public class SceneTransitionTrigger : MonoBehaviour
         };
         style.normal.textColor = new Color(0.75f, 0.95f, 1f);
 
-        float boxW = Mathf.Min(Screen.width - 40f, 520f * scale);
+        float boxW = Mathf.Min(Screen.width - 40f, 560f * scale);
         float boxH = 54f * scale;
         float x = (Screen.width - boxW) * 0.5f;
         float y = Screen.height - boxH - (50f * scale);

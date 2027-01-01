@@ -167,7 +167,6 @@ public class SatpamFSM : MonoBehaviour
                 alertTimer -= Time.fixedDeltaTime;
                 if (alertTimer <= 0f)
                 {
-                    // Player berhasil kabur dari kejaran -> baru aktifkan High Alert
                     if (HasChasedPlayer)
                     {
                         HasChasedPlayer = false;
@@ -189,6 +188,9 @@ public class SatpamFSM : MonoBehaviour
 
     private void EnterChase()
     {
+        if (currentState != FSMState.Chase && GameManager.Instance != null)
+            GameManager.Instance.RegisterOutdoorDetection();
+
         currentState = FSMState.Chase;
         HasChasedPlayer = true;
         if (firstDetectionTime < 0f)
